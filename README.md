@@ -1,36 +1,209 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Content Automation Dashboard
 
-## Getting Started
+A full-stack AI-powered content automation platform built with Next.js, featuring intelligent content generation, scheduling, and management capabilities.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Premium Landing Page** with stunning animations and effects
+- **AI Content Generation** for text and images using Gemini/OpenAI
+- **Content Management** with full CRUD operations
+- **Smart Scheduling** for automated content publishing
+- **Admin Dashboard** with analytics and system monitoring
+- **Secure Authentication** with JWT tokens
+- **Responsive Design** with dark mode aesthetics
+- **Animated UI** using Framer Motion and Aceternity patterns
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS 4, ShadCN UI, Aceternity UI
+- **Animations**: Framer Motion
+- **Backend**: Next.js API Routes
+- **Database**: MongoDB with Mongoose
+- **Authentication**: JWT + bcrypt
+- **AI Integration**: Google Gemini API, OpenAI (optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Installation
 
-## Learn More
+1. Clone the repository:
+   \`\`\`bash
+   git clone <repository-url>
+   cd ai-content-automation-dashboard
+   \`\`\`
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies:
+   \`\`\`bash
+   npm install
+   \`\`\`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Set up environment variables:
+   Create a \`.env.local\` file in the root directory:
+   \`\`\`env
+   MONGODB_URI=mongodb://localhost:27017/ai-content-dashboard
+   NEXTAUTH_SECRET=your-secret-key-change-this-in-production
+   NEXTAUTH_URL=http://localhost:3000
+   JWT_SECRET=your-jwt-secret-change-this-in-production
+   GOOGLE_GEMINI_API_KEY=your-gemini-api-key
+   OPENAI_API_KEY=your-openai-api-key
+   \`\`\`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Start MongoDB (if running locally):
+   \`\`\`bash
+   mongod
+   \`\`\`
 
-## Deploy on Vercel
+5. Run the development server:
+   \`\`\`bash
+   npm run dev
+   \`\`\`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+\`\`\`
+src/
+├── app/
+│ ├── (dashboard)/ # Protected dashboard routes
+│ │ ├── dashboard/ # Main dashboard
+│ │ ├── generate/ # AI generation page
+│ │ ├── content/ # Content library
+│ │ ├── schedule/ # Scheduling page
+│ │ └── admin/ # Admin panel
+│ ├── api/ # API routes
+│ │ ├── auth/ # Authentication endpoints
+│ │ ├── generate/ # AI generation endpoints
+│ │ ├── content/ # Content CRUD endpoints
+│ │ └── schedule/ # Scheduling endpoints
+│ ├── login/ # Login page
+│ ├── signup/ # Signup page
+│ └── page.tsx # Landing page
+├── components/
+│ ├── backgrounds/ # Background effects
+│ ├── motion/ # Animation components
+│ └── ai/ # AI-related components
+├── lib/
+│ ├── mongodb.ts # Database connection
+│ ├── auth.ts # Auth utilities
+│ └── utils.ts # Helper functions
+├── models/ # Mongoose models
+│ ├── User.ts
+│ ├── Content.ts
+│ └── Schedule.ts
+└── middleware.ts # Route protection
+\`\`\`
+
+## 🎨 Key Features
+
+### Landing Page
+
+- Premium hero section with gradient animations
+- Ripple, dotted, and gradient blob backgrounds
+- Smooth scroll animations and parallax effects
+- AI demo section with typing effect
+- Testimonials and feature showcases
+
+### Authentication
+
+- Secure JWT-based authentication
+- Password hashing with bcrypt
+- Protected routes with middleware
+- Persistent login sessions
+
+### AI Generation
+
+- Text generation using Google Gemini
+- Image generation (placeholder ready for integration)
+- Real-time typing effects
+- Copy and save functionality
+
+### Content Management
+
+- View all generated content
+- Filter by type (text/image)
+- Delete and edit operations
+- Beautiful card-based layout
+
+### Scheduling
+
+- Create scheduled posts
+- Link to generated content
+- Status tracking (pending/published/failed)
+- Calendar integration
+
+### Admin Panel
+
+- System statistics
+- User management (ready for expansion)
+- Activity monitoring
+- Role-based access control
+
+## 🔒 Security
+
+- JWT token authentication
+- Password hashing with bcrypt (12 rounds)
+- Protected API routes
+- Middleware-based route protection
+- Environment variable configuration
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Add environment variables
+4. Deploy
+
+### MongoDB Atlas
+
+1. Create a cluster on MongoDB Atlas
+2. Get connection string
+3. Update MONGODB_URI in environment variables
+
+## 📝 API Endpoints
+
+### Authentication
+
+- `POST /api/auth/login` - User login
+- `POST /api/auth/signup` - User registration
+- `GET /api/auth/me` - Get current user
+
+### AI Generation
+
+- `POST /api/generate/text` - Generate text content
+- `POST /api/generate/image` - Generate images
+
+### Content Management
+
+- `POST /api/content/create` - Create content
+- `GET /api/content/list` - List all content
+- `PUT /api/content/update` - Update content
+- `DELETE /api/content/delete` - Delete content
+
+### Scheduling
+
+- `POST /api/schedule/create` - Create schedule
+- `GET /api/schedule/list` - List schedules
+
+## 🎯 Future Enhancements
+
+- Social media integration
+- Advanced analytics
+- Team collaboration features
+- Multiple AI model support
+- Content templates library
+- Bulk operations
+- Export functionality
+
+## 📄 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 💬 Support
+
+For support, please open an issue in the GitHub repository.
