@@ -27,7 +27,7 @@ A full-stack AI-powered content automation platform built with Next.js, featurin
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Pratham-Prog861/ai-content-automation-dashboard.git
    cd ai-content-automation-dashboard
    ```
 
