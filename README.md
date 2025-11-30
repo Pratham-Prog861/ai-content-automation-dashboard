@@ -26,42 +26,42 @@ A full-stack AI-powered content automation platform built with Next.js, featurin
 ## 📦 Installation
 
 1. Clone the repository:
-   \`\`\`bash
+   ```bash
    git clone <repository-url>
    cd ai-content-automation-dashboard
-   \`\`\`
+   ```
 
 2. Install dependencies:
-   \`\`\`bash
+   ```bash
    npm install
-   \`\`\`
+   ```
 
 3. Set up environment variables:
-   Create a \`.env.local\` file in the root directory:
-   \`\`\`env
+   Create a `.env.local` file in the root directory:
+   ```env
    MONGODB_URI=mongodb://localhost:27017/ai-content-dashboard
    NEXTAUTH_SECRET=your-secret-key-change-this-in-production
    NEXTAUTH_URL=http://localhost:3000
    JWT_SECRET=your-jwt-secret-change-this-in-production
    GOOGLE_GEMINI_API_KEY=your-gemini-api-key
    OPENAI_API_KEY=your-openai-api-key
-   \`\`\`
+   ```
 
 4. Start MongoDB (if running locally):
-   \`\`\`bash
+   ```bash
    mongod
-   \`\`\`
+   ```
 
 5. Run the development server:
-   \`\`\`bash
+   ```bash
    npm run dev
-   \`\`\`
+   ```
 
 6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ## 📁 Project Structure
 
-\`\`\`
+```bash
 src/
 ├── app/
 │ ├── (dashboard)/ # Protected dashboard routes
@@ -91,7 +91,7 @@ src/
 │ ├── Content.ts
 │ └── Schedule.ts
 └── middleware.ts # Route protection
-\`\`\`
+```
 
 ## 🎨 Key Features
 
