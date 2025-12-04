@@ -9,6 +9,7 @@ import {
   Loader2,
   Copy,
   Check,
+  Download,
 } from "lucide-react";
 
 export default function GeneratePage() {
@@ -57,6 +58,26 @@ export default function GeneratePage() {
     navigator.clipboard.writeText(result);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownload = async () => {
+    if (activeTab !== "image" || !result) return;
+
+    try {
+      const response = await fetch(result);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `generated-image-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Download error:', error);
+      alert('Failed to download image');
+    }
   };
 
   const handleSave = async () => {
@@ -176,17 +197,28 @@ export default function GeneratePage() {
               <h3 className="text-xl font-bold">Result</h3>
               {result && !loading && (
                 <div className="flex space-x-2">
-                  <button
-                    onClick={handleCopy}
-                    className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors flex items-center space-x-2"
-                  >
-                    {copied ? (
-                      <Check className="w-4 h-4" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                    <span>{copied ? "Copied!" : "Copy"}</span>
-                  </button>
+                  {activeTab === "text" && (
+                    <button
+                      onClick={handleCopy}
+                      className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors flex items-center space-x-2"
+                    >
+                      {copied ? (
+                        <Check className="w-4 h-4" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                      <span>{copied ? "Copied!" : "Copy"}</span>
+                    </button>
+                  )}
+                  {activeTab === "image" && (
+                    <button
+                      onClick={handleDownload}
+                      className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors flex items-center space-x-2"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download</span>
+                    </button>
+                  )}
                   <button
                     onClick={handleSave}
                     className="px-4 py-2 bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors"
